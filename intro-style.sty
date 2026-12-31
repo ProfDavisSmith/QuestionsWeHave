@@ -10,11 +10,10 @@
 
 \RequirePackage{ifthen,graphicx,xcolor,amssymb}
 \RequirePackage{multicol,array}
-\usepackage[numbered]{bookmark} %TB: added for speedy navigation
+%\usepackage[numbered]{bookmark} %TB: added for speedy navigation
 \usepackage[toc,style=list]{glossaries}
-%\usepackage{glossaries-extra}
+\renewcommand*{\glsglossarymark}[1]{\markright{\MakeUppercase{#1}}}
 \makeglossaries
-\usepackage{tabu}
 
 %RZ: typefaces 
 \usepackage{helvet}
@@ -33,52 +32,11 @@
 % RZ: TOC widths
 
 \setlength{\cftpartnumwidth}{3em}
-\setlength{\cftchapternumwidth}{2.2em}
-\setlength{\cftsectionnumwidth}{3.3em}
-\setlength{\cftbeforechapterskip}{0pt} %TB: to leave no gap between sections (which LaTeX regards as chapters) in the TOC
-\renewcommand{\cftchapterfont}{\textrm}
-\renewcommand{\cftchapterpagefont}{\textrm}
-
-% Chapter style
-\newcounter{seccount}
-\setcounter{seccount}{1}
-\newcounter{chapcount}
-\setcounter{chapcount}{1}
-
-\newlength{\barlength}
-\setlength{\barlength}{400pt}
-\makechapterstyle{leadbeater}{%
-  \setlength{\afterchapskip}{40pt}
-  \setlength{\beforechapskip}{50pt}
-    \setlength{\midchapskip}{10pt}
-  \renewcommand*{\afterchapternum}{\par\nobreak\vskip 0pt}
-  \renewcommand*{\chapnamefont}{\fontsize{17pt}{0pt}\selectfont\sffamily\bfseries}
-  \renewcommand*{\chapnumfont}{\fontsize{17pt}{0pt}\selectfont\sffamily\bfseries}
-  \renewcommand*{\chaptitlefont}{\normalfont\fontsize{51pt}{51pt}\selectfont\bfseries\itshape\color{leadbeater}}
-\renewcommand*{\printchaptername}{%
- \chapnamefont\MakeUppercase{\@chapapp}}
-\renewcommand*{\printchaptertitle}[1]{\chaptitlefont ##1\\[-\baselineskip]%
-  \hspace*{-20pt}%
-    \smash{\color{leadbeater}\rule{7pt}{\barlength}}}
-}
-
-
-\renewcommand*{\partnamefont}{\fontsize{24pt}{0pt}\selectfont\sffamily\bfseries}
-\renewcommand*{\partnumfont}{\fontsize{24pt}{0pt}\selectfont\sffamily\bfseries}
-\renewcommand*{\parttitlefont}{\normalfont\fontsize{48pt}{48pt}\selectfont\bfseries\itshape\color{leadbeater}}
-\renewcommand*{\printpartname}{%
-  \partnamefont MODULE}
-
-
-\copypagestyle{leadbeater}{headings}
-
-\chapterstyle{leadbeater}
-
-\makeoddhead{leadbeater}{\small\sffamily\color{leadbeater}\rightmark}{}
-   {\color{leadbeater}\sffamily\bfseries\thepage}
-
-\makeevenhead{leadbeater}{\color{leadbeater}\sffamily\bfseries\thepage}{}
-   {\small\sffamily\color{leadbeater}\leftmark}
+\setlength{\cftchapnumwidth}{2.2em}
+\setlength{\cftsecnumwidth}{3.3em}
+\setlength{\cftbeforechapskip}{0pt} %TB: to leave no gap between sections (which LaTeX regards as chapters) in the TOC
+\renewcommand{\cftchapfont}{\normalfont}
+\renewcommand{\cftchappagefont}{\normalfont}
 
 \usepackage[font={small,it}]{caption}
 
@@ -173,7 +131,7 @@
 \setlength{\intextsep}{-2pt}%
 \setlength{\columnsep}{5pt}%
 	 \begin{wrapfigure}{r}{0cm}
-	 \includegraphics[width=2.5cm,alt={#4}]{#3}
+	 \includegraphics[width=2.5cm,alt={#4}]{images/#3}
 	 %\caption[alt text]{#4} 
 	 \end{wrapfigure}
 #2
@@ -244,3 +202,9 @@
 \newcommand\myanswer[1]{\textcolor{leadbeater}{#1}} % TB: puts model answers in blue
 
 % TB: information originally in the main body; but it is style information, so I have included it here.
+\hypersetup{pdfinfo={Title={Questions We Have}, Author={Davis A. Smith}, Subject={An Introduction to Philosophy}, Keywords={101, Introduction, Philosophy, Death, Mind-Body Problem, AI, Free Will, God, Knowledge, Epistemology, Ethics, Relativism}}, %
+  % bookmarks={true}, %
+  bookmarksopen = true,
+	colorlinks={true}, %
+	allcolors={dkleadbeater},
+	pdfdisplaydoctitle={true}}
