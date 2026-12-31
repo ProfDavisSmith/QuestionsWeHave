@@ -1,0 +1,270 @@
+% ethics-layout.sty
+%
+% Page layout for the standard LaTeX "book" class.
+%
+% This book used to be typeset with the memoir class. The settings in this
+% file reproduce the parts of memoir's design that the book relied on:
+%   - 17pt text (the book class itself only offers 10, 11 and 12pt)
+%   - page size and margins
+%   - part ("module"), chapter and section headings
+%   - running headers
+%   - the table of contents
+%
+% Load it directly after \documentclass, BEFORE hyperref. Colours such as
+% "leadbeater" are defined in IntroToEthics.tex, and are only looked up when
+% they are used.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{intro-layout}[2026/12/29 Layout for the book class]
+
+% Latin Modern: looks like LaTeX's standard font, and its text can be read
+% correctly by screen readers
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+
+%    ****************************************
+%    *              FONT SIZES              *
+%    ****************************************
+% Same sizes and line spacing as memoir's 17pt option.
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize\@xviipt{22}%
+  \abovedisplayskip 15\p@ \@plus4\p@ \@minus8\p@
+  \abovedisplayshortskip \z@ \@plus4\p@
+  \belowdisplayshortskip 8\p@ \@plus4\p@ \@minus3\p@
+  \belowdisplayskip \abovedisplayskip
+  \let\@listi\@listI}
+\MakeRobust\normalsize
+\DeclareRobustCommand{\small}{%
+  \@setfontsize\small\@xivpt{17}%
+  \abovedisplayskip 12\p@ \@plus3\p@ \@minus7\p@
+  \abovedisplayshortskip \z@ \@plus3\p@
+  \belowdisplayshortskip 7\p@ \@plus4\p@ \@minus3\p@
+  \def\@listi{\leftmargin\leftmargini
+    \topsep 11\p@ \@plus4\p@ \@minus6\p@
+    \parsep 6\p@ \@plus3\p@ \@minus\p@
+    \itemsep \parsep}%
+  \belowdisplayskip \abovedisplayskip}
+\DeclareRobustCommand{\footnotesize}{%
+  \@setfontsize\footnotesize\@xiipt{14}%
+  \abovedisplayskip 12\p@ \@plus3\p@ \@minus7\p@
+  \abovedisplayshortskip \z@ \@plus3\p@
+  \belowdisplayshortskip 6.5\p@ \@plus3.5\p@ \@minus3\p@
+  \def\@listi{\leftmargin\leftmargini
+    \topsep 6.5\p@ \@plus3.5\p@ \@minus3\p@
+    \parsep 4\p@ \@plus3\p@ \@minus\p@
+    \itemsep \parsep}%
+  \belowdisplayskip \abovedisplayskip}
+\DeclareRobustCommand{\scriptsize}{\@setfontsize\scriptsize\@xipt{13.6}}
+\DeclareRobustCommand{\tiny}{\@setfontsize\tiny\@xpt{12}}
+\DeclareRobustCommand{\large}{\@setfontsize\large\@xxpt{25}}
+\DeclareRobustCommand{\Large}{\@setfontsize\Large\@xxvpt{30}}
+\let\LARGE\Large
+\let\huge\Large
+\let\Huge\Large
+\normalsize
+
+% Spacing that goes with the 17pt text
+\setlength\parindent{1.5em}
+\setlength\smallskipamount{4\p@ \@plus1\p@ \@minus1\p@}
+\setlength\medskipamount{8\p@ \@plus2\p@ \@minus2\p@}
+\setlength\bigskipamount{17\p@ \@plus4\p@ \@minus4\p@}
+\setlength\topskip{14.4\p@}
+\setlength\maxdepth{.5\topskip}
+\setlength\footnotesep{10.15\p@}
+\setlength{\skip\footins}{17\p@ \@plus 4\p@ \@minus 4\p@}
+\setlength\abovecaptionskip{11\p@}
+
+% Footnotes: the same gap above notes inside boxes as at the foot of the page,
+% and the mark set in a fixed width in front of the text
+\setlength{\skip\@mpfootins}{\skip\footins}
+\renewcommand\@makefntext[1]{%
+  \parindent 15.84985\p@
+  \noindent\hb@xt@28.52973\p@{\hss\normalfont\@makefnmark}#1}
+\setlength\floatsep{15\p@ \@plus 4\p@ \@minus 4\p@}
+\setlength\textfloatsep{25\p@ \@plus 4\p@ \@minus 5\p@}
+\setlength\intextsep{15\p@ \@plus 4\p@ \@minus 4\p@}
+
+% Discourage single lines stranded at the top or bottom of a page
+\clubpenalty 1000
+\widowpenalty 1000
+\@clubpenalty \clubpenalty
+
+%    ****************************************
+%    *                 LISTS                *
+%    ****************************************
+% Indents and spacing of numbered and bulleted lists
+\setlength\leftmargini{39.62463\p@}
+\setlength\leftmarginii{34.86963\p@}
+\setlength\labelsep{7.92493\p@}
+\setlength\labelwidth{\leftmargini}
+\addtolength\labelwidth{-\labelsep}
+\setlength\partopsep{4.4\p@ \@plus2.2\p@ \@minus2.2\p@}
+\def\@listi{\leftmargin\leftmargini
+  \topsep 14.66745\p@ \@plus7.33255\p@ \@minus4.4\p@
+  \parsep 7.33255\p@ \@plus3.66745\p@ \@minus\p@
+  \itemsep \parsep}
+\let\@listI\@listi
+\@listi
+\def\@listii{\leftmargin\leftmarginii
+  \labelwidth\leftmarginii \advance\labelwidth-\labelsep
+  \topsep 7.33255\p@ \@plus3.66745\p@ \@minus\p@
+  \parsep 3.66745\p@ \@plus\p@ \@minus\p@
+  \itemsep \parsep}
+\def\@listiii{\leftmargin\leftmarginiii
+  \labelwidth\leftmarginiii \advance\labelwidth-\labelsep
+  \topsep 3.66745\p@ \@plus\p@ \@minus\p@
+  \parsep \z@
+  \itemsep \topsep}
+
+%    ****************************************
+%    *           PAGE AND MARGINS           *
+%    ****************************************
+\RequirePackage[letterpaper,
+  textwidth=440pt, textheight=718.4pt,
+  left=88.27pt, top=43.36243pt,
+  headheight=22pt, headsep=16.02185pt, footskip=28.90755pt,
+  marginparsep=11.09485pt, marginparwidth=63.16856pt]{geometry}
+
+%    ****************************************
+%    *           TABLE OF CONTENTS          *
+%    ****************************************
+\RequirePackage[titles]{tocloft}
+\renewcommand{\tableofcontents}{%
+  \chapter*{\contentsname}\chaptermark{\contentsname}%
+  \@starttoc{toc}}
+% Lets the first build read a .toc file left over from the memoir version
+\providecommand{\partnumberline}[1]{\numberline{#1}}
+% Line the part titles up: use \cftpartnumwidth for every part number (newer
+% versions of tocloft otherwise shrink the space to fit each number)
+\providecommand{\cftpartinitnumwidth}[1]{}
+\renewcommand{\cftpartinitnumwidth}[1]{}
+\renewcommand{\cftpartaftersnumb}{}
+% Never hyphenate a part title, and never let its page number drop onto a
+% line of its own (both happened in the memoir version)
+\renewcommand{\@tocrmarg}{2.55em plus1fil}
+\renewcommand{\cftpartleader}{\nobreak\hfill}
+\renewcommand{\cftpartafterpnum}{\hyphenpenalty\@M \exhyphenpenalty\@M}
+
+%    ****************************************
+%    *               HEADINGS               *
+%    ****************************************
+% Parts: "MODULE I" and the title, alone on a page
+\newcommand*{\partnamefont}{\normalfont\fontsize{24pt}{0pt}\selectfont\sffamily\bfseries}
+\newcommand*{\parttitlefont}{\normalfont\fontsize{24.88pt}{48pt}\selectfont\bfseries\itshape\color{leadbeater}}
+\def\@part[#1]#2{%
+  \ifnum \c@secnumdepth >-2\relax
+    \refstepcounter{part}%
+    \addcontentsline{toc}{part}{\protect\numberline{\thepart}#1}%
+  \else
+    \addcontentsline{toc}{part}{#1}%
+  \fi
+  {\centering
+   \interlinepenalty \@M
+   \parskip\z@
+   \normalfont
+   \ifnum \c@secnumdepth >-2\relax
+     \partnamefont MODULE \thepart
+     \par\vskip 20.00\p@
+   \fi
+   \parttitlefont #2\par}%
+  \@endpart}
+% \unnumberedpart{Title}: a part without a number that is still listed in the
+% contents, on the right page (used for the appendices)
+\newcommand{\ethics@parttoc}{}
+\newcommand{\unnumberedpart}[1]{%
+  \renewcommand{\ethics@parttoc}{\addcontentsline{toc}{part}{#1}}%
+  \part*{#1}%
+  \renewcommand{\ethics@parttoc}{}}
+\def\@spart#1{%
+  \ethics@parttoc
+  {\centering
+   \interlinepenalty \@M
+   \parskip\z@
+   \parttitlefont #1\par}%
+  \@endpart}
+
+% Chapters: a large coloured title with a vertical bar down the left side
+\newlength{\barlength}
+\setlength{\barlength}{400pt}
+\newcommand*{\chaptitlefont}{\normalfont\fontsize{24.88pt}{48pt}\selectfont\bfseries\itshape\color{leadbeater}}
+\newcommand{\ethics@chapterhead}[1]{%
+  \vspace*{50\p@}%
+  {\parskip\z@ \parindent\z@ \raggedright
+   \interlinepenalty\@M
+   \chaptitlefont #1\\[-\baselineskip]%
+   \hspace*{-20pt}%
+   \smash{\color{leadbeater}\rule{7pt}{\barlength}}%
+   \par\nobreak\vskip 40\p@}}
+% The chapters are not numbered ("Part 1:" etc. is typed in the titles), so
+% numbered and starred chapters look the same.
+\let\@makechapterhead\ethics@chapterhead
+\let\@makeschapterhead\ethics@chapterhead
+
+% When the PDF is tagged for screen readers (\DocumentMetadata in the main
+% file), LaTeX makes the part and chapter headings from "templates" and ignores
+% the definitions above. These lines give the templates the same design.
+\ifdefined\ParseLaTeXeHeading
+  \EditInstance{heading}{chapter}{
+    heading-decls = \raggedright\parindent0pt,
+    title-decls   = \chaptitlefont,
+    title-format  = {#1\\[-\baselineskip]\hspace*{-20pt}%
+      \smash{\color{leadbeater}\rule{7pt}{\barlength}}\par}
+  }
+  \EditInstance{heading}{part}{
+    text          = MODULE,
+    heading-decls = \centering,
+    text-decls    = \partnamefont,
+    number-decls  = \partnamefont,
+    title-decls   = \parttitlefont\ethics@parttoc
+  }
+  \EditInstance{headformat}{part}{
+    separator-a = \ \hspace{2pt},
+    separator-b = \par\nobreak\vskip 20pt
+  }
+\fi
+
+% \frontheading*{Title}: headings in the front matter. They look like
+% \subsubsection, but screen readers announce them as main headings.
+\newcommand\frontheading{\@startsection{chapter}{0}{\z@}%
+  {-24.17638\p@ \@plus-7.43889\p@ \@minus-1.48775\p@}%
+  {11.15833\p@ \@plus1.48775\p@}%
+  {\normalfont\normalsize\bfseries\raggedright}}
+
+% Sections. The gaps are fixed lengths, so that they do not change with the
+% size of the surrounding text.
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-26.0361\p@ \@plus-7.43889\p@ \@minus-1.48775\p@}%
+  {17.10945\p@ \@plus1.48775\p@}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-24.17638\p@ \@plus-7.43889\p@ \@minus-1.48775\p@}%
+  {11.15833\p@ \@plus1.48775\p@}%
+  {\normalfont\large\bfseries\raggedright}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-24.17638\p@ \@plus-7.43889\p@ \@minus-1.48775\p@}%
+  {11.15833\p@ \@plus1.48775\p@}%
+  {\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {24.17638\p@ \@plus7.43889\p@ \@minus1.48775\p@}%
+  {-15.84985\p@}%
+  {\normalfont\normalsize\bfseries}}
+
+%    ****************************************
+%    *            RUNNING HEADERS           *
+%    ****************************************
+% Chapter title on the left, page number on the right
+\RequirePackage{fancyhdr}
+\fancypagestyle{leadbeater}{%
+  \fancyhf{}%
+  % \smash and [c]: a title too long for one line is centred on the header
+  % line, instead of running into the text below
+  \fancyhead[L]{\smash{\parbox[c]{390pt}{\raggedright
+    \small\sffamily\color{leadbeater}\rightmark}}}%
+  \fancyhead[R]{\smash{\parbox[c]{45pt}{\raggedleft
+    \normalsize\sffamily\bfseries\color{leadbeater}\thepage}}}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \renewcommand{\chaptermark}[1]{\markright{\MakeUppercase{##1}}}%
+  \renewcommand{\sectionmark}[1]{}}
+
+\endinput
