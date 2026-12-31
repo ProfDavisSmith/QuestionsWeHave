@@ -42,8 +42,10 @@ Outside of his OER textbooks, his current projects relate to the plausibility of
 
 ## Download 
 You can download PDFs of the **most current version under development** here:
-- [`IntroToPhil.pdf`](https://github.com/ProfDavisSmith/QuestionsWeHave/blob/main/IntroToPhilcompressed3.pdf)
-  This is the default, basic Fall 2026 edition, with improved accessibility features already included. The LaTeX community is working to make accessibility default upon compiling and for simple article class documents, they have succeeded, but the memoir class has not been updated. So, once that is done, then this will be perfectly accessible with no additional work from me. 
+- [`IntroToPhil.pdf`](https://github.com/ProfDavisSmith/QuestionsWeHave/blob/main/IntroToPhilcompressed4.pdf)
+  This is the default, basic Fall 2026 edition, with improved accessibility features already included. It has been converted to the book class from the memoir class, allowing it to be accessible by default upon compiling. 
+-[`IntroToPhilcompressed3.pdf`](https://github.com/ProfDavisSmith/QuestionsWeHave/blob/main/IntroToPhilcompressed3.pdf)
+  This is the accessible version of the Fall 2026 edition.
 - [`IntroToPhilcompressed2.pdf`](https://github.com/ProfDavisSmith/QuestionsWeHave/blob/main/IntroToPhilcompressed2.pdf)
   This is the accessible version of the Fall 2025 edition for e-readers and other applications.
 - [`IntroToPhilaccess6.pdf`](https://github.com/ProfDavisSmith/QuestionsWeHave/blob/main/IntroToPhilaccess6.pdf)
