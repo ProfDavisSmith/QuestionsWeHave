@@ -31,7 +31,9 @@
 \usepackage{wrapfig}
 \urlstyle{same}
 %\DeclareUnicodeCharacter{FE01}{}
-
+\date{}
+\title{Questions We Have: An Introduction to Philosophy}
+\author{Davis A. Smith}
 \usepackage{fontspec}
 \renewcommand{\footnotesize}{\fontsize{11pt}{12.5pt}\selectfont} 
 
@@ -40,12 +42,15 @@
 \setcounter{chapcount}{1}
 \newcounter{seccount}
 \setcounter{seccount}{1}
-
+\usepackage{titling}
+\pretitle{\begin{raggedleft}\fontsize{30pt}{24pt}\sffamily\selectfont}
+\posttitle{\end{raggedleft}}
+\preauthor{\vfill\fontsize{12pt}{16pt}\selectfont \textit{By }}
 \begin{document}
 \begin{textblock*}{8.5in}(0pt,0pt)%
-\noindent\includegraphics*[height=11in]{coveraltfont.png}
-\end{textblock*}s
-
+\noindent\includegraphics*[height=11in,alt={The cover of Questions We Have by Davis Smith. It contains a person's head, facing to the left, made of a collage of blue and gold images. The head is facing towards the title of this textbook along with the name of the author.}]{images/coveraltfont.png}
+\end{textblock*}
+\tagmcbegin{artifact}
 \begin{textblock*}{2in}(20pt,430pt)%
 \selectfont\color{philfontgold} \fontsize{20pt}{24pt}\textbf{Davis}
 \textbf{Smith}
@@ -53,9 +58,9 @@
 \end{textblock*}
 
 \begin{textblock*}{3in}(	12pt,210pt)%
-\selectfont\color{black} \fontsize{20pt}{24pt}\textbf{Questions}
-\textbf{We Have}
-\selectfont\color{black}
+%\selectfont\color{black} \fontsize{20pt}{24pt}\textbf{Questions}
+%\textbf{We Have}
+%\selectfont\color{black}
 \end{textblock*}
 
 
@@ -71,7 +76,7 @@
 \selectfont\color{philfontgold}\fontsize{20pt}{24pt} \textbf{Winter 2027}
 \selectfont\color{black}
 \end{textblock*}
-
+\tagmcend{}
 \ 
 \newpage
 
